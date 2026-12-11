@@ -1,6 +1,6 @@
 # Baía Neon
 
-Proposta de design do portfólio de Gabriel André, para revisão. Dezembro de 2026.
+Design do portfólio de Gabriel André, aprovado em 11 de dezembro de 2026.
 
 ## A primeira visita
 
