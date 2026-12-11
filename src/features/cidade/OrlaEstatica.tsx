@@ -1,0 +1,1 @@
+export function OrlaEstatica(){return <div className="map-shell"><div className="stage"><img className="scenery" src="/cidade/orla.webp" alt="Praça da Baía Neon à noite. O laboratório fica à esquerda e o Snow descansa no banco."/><img className="player-static" src="/cidade/gabriel.png" alt="Gabriel de polo preta"/></div></div>}
