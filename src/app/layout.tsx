@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Cabecalho } from '@/components/Cabecalho';
 import { Rodape } from '@/components/Rodape';
 import './globals.css';
+import '@/features/gabrielos/projetos.css';
 
 export const metadata: Metadata = {
   title: { default: 'Baía Neon · Gabriel André', template: '%s · Gabriel André' },
