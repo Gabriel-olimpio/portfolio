@@ -2,12 +2,13 @@ import { ListaDeProjetos } from "@/components/ListaDeProjetos";
 import { perfis, redes } from "@/content/perfil";
 import { obterDestaques } from "@/content/projetos";
 import { textos } from "@/i18n/dictionary";
-import { obterIdioma } from "@/i18n/server";
+import type { Locale } from "@/i18n/locales";
+import { BASE_POR_IDIOMA, comBase } from "@/i18n/routes";
 
-export default async function Inicio() {
-  const idioma = await obterIdioma();
+export function Inicio({ idioma }: { idioma: Locale }) {
   const perfil = perfis[idioma];
   const texto = textos[idioma];
+  const base = BASE_POR_IDIOMA[idioma];
 
   return (
     <main id="conteudo" className="wrap">
@@ -36,9 +37,9 @@ export default async function Inicio() {
 
       <section>
         <h2>{texto.inicio.projetosSelecionados}</h2>
-        <ListaDeProjetos itens={obterDestaques(idioma)} />
+        <ListaDeProjetos itens={obterDestaques(idioma)} base={base} />
         <p className="mais">
-          <a href="/projetos">{texto.inicio.verTodos}</a>
+          <a href={comBase(base, "/projetos")}>{texto.inicio.verTodos}</a>
         </p>
       </section>
 
@@ -47,7 +48,7 @@ export default async function Inicio() {
         {perfil.experiencia.map((exp) => (
           <p key={exp.organizacao + exp.projeto}>
             <strong>{exp.organizacao}</strong> · {exp.projeto}.{" "}
-            <a href="/experiencia">{texto.inicio.lerMais}</a>
+            <a href={comBase(base, "/experiencia")}>{texto.inicio.lerMais}</a>
           </p>
         ))}
       </section>

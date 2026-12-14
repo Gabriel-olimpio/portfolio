@@ -145,22 +145,22 @@ strong {
   font-size: 0.875rem;
 }
 
-.idioma button {
+.idioma a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0 0.2rem;
-  border: 0;
-  background: none;
   color: var(--sub);
-  font: inherit;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.idioma button:hover {
+.idioma a:hover {
   color: var(--text);
 }
 
-.idioma button[aria-pressed="true"] {
+.idioma a[aria-current="page"] {
   color: var(--text);
   font-weight: 500;
   text-decoration: underline;

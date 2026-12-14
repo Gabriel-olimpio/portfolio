@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/locales";
 import type { Textos } from "@/i18n/dictionary";
+import { BASE_POR_IDIOMA, comBase } from "@/i18n/routes";
 import { Marca } from "./Marca";
 import { SeletorDeIdioma } from "./SeletorDeIdioma";
 
@@ -13,7 +14,12 @@ export function Cabecalho({
   locale: Locale;
   textos: Textos;
 }) {
-  const path = usePathname();
+  const path = usePathname() || "/";
+  const base = BASE_POR_IDIOMA[locale];
+  const semBase =
+    base && (path === base || path.startsWith(base + "/"))
+      ? path.slice(base.length) || "/"
+      : path;
   const links = [
     ["/", textos.nav.inicio],
     ["/sobre", textos.nav.sobre],
@@ -25,15 +31,15 @@ export function Cabecalho({
   return (
     <header className="topo">
       <div className="wrap topo-interno">
-        <Marca rotulo={textos.marcaInicio} />
+        <Marca rotulo={textos.marcaInicio} href={comBase(base, "/")} />
         <div className="topo-acoes">
           <nav aria-label={textos.navegacaoPrincipal}>
             {links.map(([href, label]) => (
               <a
                 key={href}
-                href={href}
+                href={comBase(base, href)}
                 aria-current={
-                  (href === "/" ? path === href : path.startsWith(href))
+                  (href === "/" ? semBase === href : semBase.startsWith(href))
                     ? "page"
                     : undefined
                 }

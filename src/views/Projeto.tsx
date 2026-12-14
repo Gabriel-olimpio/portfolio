@@ -1,34 +1,20 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { perfis } from "@/content/perfil";
-import { buscarProjeto, obterProjetos } from "@/content/projetos";
+import { buscarProjeto } from "@/content/projetos";
 import { textos } from "@/i18n/dictionary";
-import { obterIdioma } from "@/i18n/server";
+import type { Locale } from "@/i18n/locales";
+import { BASE_POR_IDIOMA, comBase } from "@/i18n/routes";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
-
-export function generateStaticParams() {
-  return obterProjetos("en").map((projeto) => ({ slug: projeto.slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const idioma = await obterIdioma();
-  const projeto = buscarProjeto(idioma, (await params).slug);
-  return { title: projeto?.titulo ?? textos[idioma].metadata.projeto };
-}
-
-export default async function Pagina({ params }: Props) {
-  const idioma = await obterIdioma();
-  const projeto = buscarProjeto(idioma, (await params).slug);
+export function Projeto({ idioma, slug }: { idioma: Locale; slug: string }) {
+  const projeto = buscarProjeto(idioma, slug);
   if (!projeto) notFound();
   const perfil = perfis[idioma];
   const texto = textos[idioma];
+  const base = BASE_POR_IDIOMA[idioma];
 
   return (
     <main id="conteudo" className="wrap">
-      <a className="voltar" href="/projetos">
+      <a className="voltar" href={comBase(base, "/projetos")}>
         {texto.projeto.voltar}
       </a>
 

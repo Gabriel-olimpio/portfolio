@@ -1,9 +1,10 @@
 import { textos } from "@/i18n/dictionary";
-import { obterIdioma } from "@/i18n/server";
+import type { Locale } from "@/i18n/locales";
+import { BASE_POR_IDIOMA } from "@/i18n/routes";
 
-export default async function NotFound() {
-  const idioma = await obterIdioma();
+export function NaoEncontrado({ idioma }: { idioma: Locale }) {
   const texto = textos[idioma].naoEncontrado;
+  const base = BASE_POR_IDIOMA[idioma];
 
   return (
     <main id="conteudo" className="wrap">
@@ -13,7 +14,7 @@ export default async function NotFound() {
       </header>
       <p>{texto.texto}</p>
       <p className="mais">
-        <a href="/">{texto.voltarInicio}</a>
+        <a href={base || "/"}>{texto.voltarInicio}</a>
       </p>
     </main>
   );

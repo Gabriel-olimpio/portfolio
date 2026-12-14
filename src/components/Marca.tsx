@@ -1,6 +1,6 @@
-export function Marca({ rotulo }: { rotulo: string }) {
+export function Marca({ rotulo, href }: { rotulo: string; href: string }) {
   return (
-    <a className="marca" href="/" aria-label={rotulo}>
+    <a className="marca" href={href} aria-label={rotulo}>
       Gabriel André
     </a>
   );

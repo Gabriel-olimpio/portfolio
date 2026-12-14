@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { LOCALE_COOKIE, type Locale } from "@/i18n/locales";
+import { usePathname } from "next/navigation";
+import { BASE_POR_IDIOMA, comBase } from "@/i18n/routes";
+import type { Locale } from "@/i18n/locales";
 
 export function SeletorDeIdioma({
   locale,
@@ -14,34 +15,46 @@ export function SeletorDeIdioma({
   rotuloEn: string;
   rotuloPt: string;
 }) {
-  const router = useRouter();
+  const path = usePathname() || "/";
+  const base = BASE_POR_IDIOMA[locale];
+  const semBase =
+    base && (path === base || path.startsWith(base + "/"))
+      ? path.slice(base.length) || "/"
+      : path;
 
-  function escolher(proximo: Locale) {
-    if (proximo === locale) return;
-    document.cookie = `${LOCALE_COOKIE}=${proximo}; path=/; max-age=31536000; samesite=lax`;
-    document.documentElement.lang = proximo;
-    router.refresh();
+  function hrefPara(alvo: Locale) {
+    const alvoBase = BASE_POR_IDIOMA[alvo];
+    if (semBase === "/") return alvoBase || "/";
+    return comBase(alvoBase, semBase);
+  }
+
+  function lembrar(alvo: Locale) {
+    try {
+      localStorage.setItem("portfolio_locale", alvo);
+    } catch {
+      /* localStorage indisponível */
+    }
   }
 
   return (
     <div className="idioma" role="group" aria-label={rotulo}>
-      <button
-        type="button"
+      <a
+        href={hrefPara("en")}
         aria-label={rotuloEn}
-        aria-pressed={locale === "en"}
-        onClick={() => escolher("en")}
+        aria-current={locale === "en" ? "page" : undefined}
+        onClick={() => lembrar("en")}
       >
         EN
-      </button>
+      </a>
       <span aria-hidden="true">/</span>
-      <button
-        type="button"
+      <a
+        href={hrefPara("pt-BR")}
         aria-label={rotuloPt}
-        aria-pressed={locale === "pt-BR"}
-        onClick={() => escolher("pt-BR")}
+        aria-current={locale === "pt-BR" ? "page" : undefined}
+        onClick={() => lembrar("pt-BR")}
       >
         PT
-      </button>
+      </a>
     </div>
   );
 }

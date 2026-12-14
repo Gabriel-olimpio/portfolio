@@ -1,15 +1,8 @@
-import type { Metadata } from "next";
 import { perfis } from "@/content/perfil";
 import { textos } from "@/i18n/dictionary";
-import { obterIdioma } from "@/i18n/server";
+import type { Locale } from "@/i18n/locales";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const idioma = await obterIdioma();
-  return { title: textos[idioma].metadata.hobbies };
-}
-
-export default async function Hobbies() {
-  const idioma = await obterIdioma();
+export function Hobbies({ idioma }: { idioma: Locale }) {
   const perfil = perfis[idioma];
   const texto = textos[idioma];
 

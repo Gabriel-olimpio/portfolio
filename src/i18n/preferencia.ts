@@ -1,0 +1,1 @@
+export const scriptDePreferencia = `(function(){try{var l=localStorage.getItem("portfolio_locale");if(l==="pt-BR"){var p=location.pathname;if(p!=="/pt-br"&&p.indexOf("/pt-br/")!==0){location.replace("/pt-br"+(p==="/"?"":p)+location.search+location.hash);}}}catch(e){}})();`;

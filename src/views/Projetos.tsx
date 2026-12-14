@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
 import { ListaDeProjetos } from "@/components/ListaDeProjetos";
 import { obterProjetos } from "@/content/projetos";
 import { textos } from "@/i18n/dictionary";
-import { obterIdioma } from "@/i18n/server";
+import type { Locale } from "@/i18n/locales";
+import { BASE_POR_IDIOMA } from "@/i18n/routes";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const idioma = await obterIdioma();
-  return { title: textos[idioma].metadata.projetos };
-}
-
-export default async function Projetos() {
-  const idioma = await obterIdioma();
+export function Projetos({ idioma }: { idioma: Locale }) {
   const texto = textos[idioma];
+  const base = BASE_POR_IDIOMA[idioma];
 
   return (
     <main id="conteudo" className="wrap">
@@ -22,7 +17,7 @@ export default async function Projetos() {
 
       <p>{texto.projetos.intro}</p>
 
-      <ListaDeProjetos itens={obterProjetos(idioma)} comResumo />
+      <ListaDeProjetos itens={obterProjetos(idioma)} base={base} comResumo />
     </main>
   );
 }
