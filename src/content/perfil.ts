@@ -28,7 +28,7 @@ export const perfil = {
   email: "gabrielandre699@gmail.com",
   github: "https://github.com/Gabriel-olimpio",
   linkedin: "https://www.linkedin.com/in/gabriel-andr%C3%A9",
-  instagram: "",
+  instagram: "https://www.instagram.com/gabrielandre__/",
   apresentacao:
     "Sou Gabriel, estudante de Engenharia da Computação na UFMA. Desenvolvo aplicações web, APIs e automações em Python.",
   bio: [
