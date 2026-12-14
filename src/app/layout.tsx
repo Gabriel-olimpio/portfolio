@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
+import { perfil } from "@/content/perfil";
 import "./globals.css";
-import "@/features/gabrielos/projetos.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Baía Neon · Gabriel André",
-    template: "%s · Gabriel André",
+    default: perfil.nome + " · Portfólio",
+    template: "%s · " + perfil.nome,
   },
   description:
-    "Explore o portfólio em pixel art de Gabriel André, estudante de Engenharia da Computação em São Luís.",
+    "Portfólio de Gabriel André, estudante de Engenharia da Computação em São Luís. Projetos, experiência e estudos.",
 };
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">

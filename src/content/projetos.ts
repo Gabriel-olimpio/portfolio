@@ -92,21 +92,6 @@ export const projetos: readonly Projeto[] = [
     decisao:
       "Escolhi a planilha como formato de saída para facilitar a conferência dos lançamentos.",
   },
-  {
-    slug: "baia-neon",
-    titulo: "Baía Neon",
-    grupo: "outros",
-    area: "Portfólio interativo",
-    tecnologias: ["Next.js", "TypeScript", "Phaser"],
-    problema:
-      "Apresentar meu trabalho a quem tem pouco tempo e oferecer uma cidade para quem gosta de explorar.",
-    contribuicao:
-      "Defini a experiência, escolhi a direção de arte e os detalhes pessoais da cidade. O Snow, meu Akita, ganhou um lugar na orla.",
-    decisao:
-      "As pastas de projetos têm endereços próprios e também podem ser abertas pelo computador do laboratório.",
-    imagem: "/cidade/orla.webp",
-    legenda: "A praça da orla na Baía Neon.",
-  },
 ];
 export const destaques = projetos.filter((p) => p.grupo === "destaque");
 export function buscarProjeto(slug: string) {

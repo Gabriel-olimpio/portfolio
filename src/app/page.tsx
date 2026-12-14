@@ -1,36 +1,52 @@
-import { Pastas } from "@/features/gabrielos/Pastas";
-import { CidadeCliente } from "@/features/cidade/CidadeCliente";
+import { ListaDeProjetos } from "@/components/ListaDeProjetos";
+import { perfil, redes } from "@/content/perfil";
+import { destaques } from "@/content/projetos";
+
 export default function Inicio() {
   return (
     <main id="conteudo" className="wrap">
-      <section className="intro">
-        <div>
-          <p className="eyebrow">
-            <i className="signal" />
-            Portfólio interativo
-          </p>
-          <h1>Baía Neon</h1>
-          <p>
-            Sou Gabriel André, estudante de Engenharia da Computação. Desenvolvo
-            aplicações web e APIs.
-          </p>
-        </div>
-        <div className="intro-actions">
-          <a className="primary" href="/projetos">
-            Ver projetos <span aria-hidden="true">→</span>
-          </a>
-          <a className="secondary" href="/resumo">
-            Sobre mim
-          </a>
-        </div>
+      <section className="hero">
+        <p className="eyebrow">{perfil.cidade}</p>
+        <h1>{perfil.nome}</h1>
+        <p className="lead">{perfil.apresentacao}</p>
+        <p>{perfil.bio[1]}</p>
+        <ul className="redes" aria-label="Redes e contato">
+          {redes.map((rede) => (
+            <li key={rede.rotulo}>
+              <a href={rede.href}>{rede.rotulo}</a>
+            </li>
+          ))}
+          <li>
+            <a href={"mailto:" + perfil.email}>Email</a>
+          </li>
+        </ul>
       </section>
-      <CidadeCliente />
-      <section className="featured">
-        <div className="section-head">
-          <h2>Projetos em destaque</h2>
-          <a href="/projetos">Abrir GabrielOS →</a>
-        </div>
-        <Pastas inicio />
+
+      <section>
+        <h2>Estudando agora</h2>
+        <p>{perfil.estudando}</p>
+        <p className="muted">
+          Também estudo japonês para acompanhar conversas, assistir a animes e
+          ler mangás.
+        </p>
+      </section>
+
+      <section>
+        <h2>Projetos selecionados</h2>
+        <ListaDeProjetos itens={destaques} />
+        <p className="mais">
+          <a href="/projetos">Ver todos os projetos</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Experiência</h2>
+        {perfil.experiencia.map((exp) => (
+          <p key={exp.organizacao + exp.projeto}>
+            <strong>{exp.organizacao}</strong> · {exp.projeto}.{" "}
+            <a href="/experiencia">Ler mais</a>
+          </p>
+        ))}
       </section>
     </main>
   );

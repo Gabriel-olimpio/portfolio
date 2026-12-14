@@ -1,57 +1,59 @@
-import { LinkDoLaboratorio } from "@/features/gabrielos/LinkDoLaboratorio";
 import { notFound } from "next/navigation";
-import { buscarProjeto } from "@/content/projetos";
+import { perfil } from "@/content/perfil";
+import { buscarProjeto, projetos } from "@/content/projetos";
+
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ origem?: string | string[] }>;
 };
-export async function generateMetadata({ params }: Props) {
-  const p = buscarProjeto((await params).slug);
-  return { title: p?.titulo ?? "Projeto" };
+
+export function generateStaticParams() {
+  return projetos.map((projeto) => ({ slug: projeto.slug }));
 }
-export default async function Pagina({ params, searchParams }: Props) {
-  const p = buscarProjeto((await params).slug);
-  if (!p) notFound();
-  const laboratorio = (await searchParams).origem === "laboratorio";
+
+export async function generateMetadata({ params }: Props) {
+  const projeto = buscarProjeto((await params).slug);
+  return { title: projeto?.titulo ?? "Projeto" };
+}
+
+export default async function Pagina({ params }: Props) {
+  const projeto = buscarProjeto((await params).slug);
+  if (!projeto) notFound();
+
   return (
-    <main id="conteudo" className="wrap reading">
-      <LinkDoLaboratorio
-        laboratorio={laboratorio}
-        href={"/projetos#" + p.slug}
-        className="back"
-        aria-label="Voltar à pasta"
-      >
-        ← GabrielOS / Projetos
-      </LinkDoLaboratorio>
-      <article className="article-body">
-        <p className="eyebrow">{p.area}</p>
-        <h1 className="project-title">{p.titulo}</h1>
-        <div className="tags">
-          {p.tecnologias.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
-        <p className="problem">{p.problema}</p>
+    <main id="conteudo" className="wrap">
+      <a className="voltar" href="/projetos">
+        ← Projetos
+      </a>
+
+      <article className="artigo">
+        <header className="cabecalho-pagina">
+          <p className="eyebrow">{projeto.area}</p>
+          <h1>{projeto.titulo}</h1>
+          <p className="projeto-meta">{projeto.tecnologias.join(", ")}</p>
+        </header>
+
+        <p className="lead">{projeto.problema}</p>
+
         <h2>Minha contribuição</h2>
-        <p>{p.contribuicao}</p>
-        {p.imagem && (
+        <p>{projeto.contribuicao}</p>
+
+        {projeto.imagem && (
           <figure>
-            <img src={p.imagem} alt={p.legenda} />
-            <figcaption>{p.legenda}</figcaption>
+            <img src={projeto.imagem} alt={projeto.legenda ?? ""} />
+            {projeto.legenda && <figcaption>{projeto.legenda}</figcaption>}
           </figure>
         )}
+
         <h2>Decisão técnica</h2>
-        <p>{p.decisao}</p>
-        <div className="intro-actions">
-          {p.repositorio && (
-            <a className="secondary" href={p.repositorio}>
-              Código no GitHub ↗
-            </a>
+        <p>{projeto.decisao}</p>
+
+        <p className="mais">
+          {projeto.repositorio ? (
+            <a href={projeto.repositorio}>Ver o código no GitHub</a>
+          ) : (
+            <a href={"mailto:" + perfil.email}>Falar comigo</a>
           )}
-          <a className="primary" href="/resumo#contato">
-            Falar com Gabriel →
-          </a>
-        </div>
+        </p>
       </article>
     </main>
   );
