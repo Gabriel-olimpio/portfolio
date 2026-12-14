@@ -1,22 +1,28 @@
+import type { Metadata } from "next";
 import { ListaDeProjetos } from "@/components/ListaDeProjetos";
-import { projetos } from "@/content/projetos";
+import { obterProjetos } from "@/content/projetos";
+import { textos } from "@/i18n/dictionary";
+import { obterIdioma } from "@/i18n/server";
 
-export const metadata = { title: "Projetos" };
+export async function generateMetadata(): Promise<Metadata> {
+  const idioma = await obterIdioma();
+  return { title: textos[idioma].metadata.projetos };
+}
 
-export default function Projetos() {
+export default async function Projetos() {
+  const idioma = await obterIdioma();
+  const texto = textos[idioma];
+
   return (
     <main id="conteudo" className="wrap">
       <header className="cabecalho-pagina">
-        <p className="eyebrow">Projetos</p>
-        <h1>O que eu já construí</h1>
+        <p className="eyebrow">{texto.projetos.eyebrow}</p>
+        <h1>{texto.projetos.titulo}</h1>
       </header>
 
-      <p>
-        Uma seleção de trabalhos acadêmicos e pessoais. Cada projeto tem uma
-        página com o problema, a minha contribuição e a decisão técnica por trás.
-      </p>
+      <p>{texto.projetos.intro}</p>
 
-      <ListaDeProjetos itens={projetos} comResumo />
+      <ListaDeProjetos itens={obterProjetos(idioma)} comResumo />
     </main>
   );
 }

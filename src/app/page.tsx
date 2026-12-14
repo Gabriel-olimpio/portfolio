@@ -1,8 +1,14 @@
 import { ListaDeProjetos } from "@/components/ListaDeProjetos";
-import { perfil, redes } from "@/content/perfil";
-import { destaques } from "@/content/projetos";
+import { perfis, redes } from "@/content/perfil";
+import { obterDestaques } from "@/content/projetos";
+import { textos } from "@/i18n/dictionary";
+import { obterIdioma } from "@/i18n/server";
 
-export default function Inicio() {
+export default async function Inicio() {
+  const idioma = await obterIdioma();
+  const perfil = perfis[idioma];
+  const texto = textos[idioma];
+
   return (
     <main id="conteudo" className="wrap">
       <section className="hero">
@@ -10,41 +16,38 @@ export default function Inicio() {
         <h1>{perfil.nome}</h1>
         <p className="lead">{perfil.apresentacao}</p>
         <p>{perfil.bio[1]}</p>
-        <ul className="redes" aria-label="Redes e contato">
+        <ul className="redes" aria-label={texto.redesContato}>
           {redes.map((rede) => (
             <li key={rede.rotulo}>
               <a href={rede.href}>{rede.rotulo}</a>
             </li>
           ))}
           <li>
-            <a href={"mailto:" + perfil.email}>Email</a>
+            <a href={"mailto:" + perfil.email}>{texto.email}</a>
           </li>
         </ul>
       </section>
 
       <section>
-        <h2>Estudando agora</h2>
+        <h2>{texto.inicio.estudandoAgora}</h2>
         <p>{perfil.estudando}</p>
-        <p className="muted">
-          Também estudo japonês para acompanhar conversas, assistir a animes e
-          ler mangás.
-        </p>
+        <p className="muted">{texto.inicio.japones}</p>
       </section>
 
       <section>
-        <h2>Projetos selecionados</h2>
-        <ListaDeProjetos itens={destaques} />
+        <h2>{texto.inicio.projetosSelecionados}</h2>
+        <ListaDeProjetos itens={obterDestaques(idioma)} />
         <p className="mais">
-          <a href="/projetos">Ver todos os projetos</a>
+          <a href="/projetos">{texto.inicio.verTodos}</a>
         </p>
       </section>
 
       <section>
-        <h2>Experiência</h2>
+        <h2>{texto.inicio.experiencia}</h2>
         {perfil.experiencia.map((exp) => (
           <p key={exp.organizacao + exp.projeto}>
             <strong>{exp.organizacao}</strong> · {exp.projeto}.{" "}
-            <a href="/experiencia">Ler mais</a>
+            <a href="/experiencia">{texto.inicio.lerMais}</a>
           </p>
         ))}
       </section>

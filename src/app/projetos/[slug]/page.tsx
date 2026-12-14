@@ -1,28 +1,35 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { perfil } from "@/content/perfil";
-import { buscarProjeto, projetos } from "@/content/projetos";
+import { perfis } from "@/content/perfil";
+import { buscarProjeto, obterProjetos } from "@/content/projetos";
+import { textos } from "@/i18n/dictionary";
+import { obterIdioma } from "@/i18n/server";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return projetos.map((projeto) => ({ slug: projeto.slug }));
+  return obterProjetos("en").map((projeto) => ({ slug: projeto.slug }));
 }
 
-export async function generateMetadata({ params }: Props) {
-  const projeto = buscarProjeto((await params).slug);
-  return { title: projeto?.titulo ?? "Projeto" };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const idioma = await obterIdioma();
+  const projeto = buscarProjeto(idioma, (await params).slug);
+  return { title: projeto?.titulo ?? textos[idioma].metadata.projeto };
 }
 
 export default async function Pagina({ params }: Props) {
-  const projeto = buscarProjeto((await params).slug);
+  const idioma = await obterIdioma();
+  const projeto = buscarProjeto(idioma, (await params).slug);
   if (!projeto) notFound();
+  const perfil = perfis[idioma];
+  const texto = textos[idioma];
 
   return (
     <main id="conteudo" className="wrap">
       <a className="voltar" href="/projetos">
-        ← Projetos
+        {texto.projeto.voltar}
       </a>
 
       <article className="artigo">
@@ -34,7 +41,7 @@ export default async function Pagina({ params }: Props) {
 
         <p className="lead">{projeto.problema}</p>
 
-        <h2>Minha contribuição</h2>
+        <h2>{texto.projeto.contribuicao}</h2>
         <p>{projeto.contribuicao}</p>
 
         {projeto.imagem && (
@@ -44,14 +51,14 @@ export default async function Pagina({ params }: Props) {
           </figure>
         )}
 
-        <h2>Decisão técnica</h2>
+        <h2>{texto.projeto.decisao}</h2>
         <p>{projeto.decisao}</p>
 
         <p className="mais">
           {projeto.repositorio ? (
-            <a href={projeto.repositorio}>Ver o código no GitHub</a>
+            <a href={projeto.repositorio}>{texto.projeto.verCodigo}</a>
           ) : (
-            <a href={"mailto:" + perfil.email}>Falar comigo</a>
+            <a href={"mailto:" + perfil.email}>{texto.projeto.falarComigo}</a>
           )}
         </p>
       </article>

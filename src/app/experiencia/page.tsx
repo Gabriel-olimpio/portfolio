@@ -1,13 +1,23 @@
-import { perfil } from "@/content/perfil";
+import type { Metadata } from "next";
+import { perfis } from "@/content/perfil";
+import { textos } from "@/i18n/dictionary";
+import { obterIdioma } from "@/i18n/server";
 
-export const metadata = { title: "Experiência" };
+export async function generateMetadata(): Promise<Metadata> {
+  const idioma = await obterIdioma();
+  return { title: textos[idioma].metadata.experiencia };
+}
 
-export default function Experiencia() {
+export default async function Experiencia() {
+  const idioma = await obterIdioma();
+  const perfil = perfis[idioma];
+  const texto = textos[idioma];
+
   return (
     <main id="conteudo" className="wrap">
       <header className="cabecalho-pagina">
-        <p className="eyebrow">Experiência</p>
-        <h1>Onde trabalhei</h1>
+        <p className="eyebrow">{texto.experiencia.eyebrow}</p>
+        <h1>{texto.experiencia.titulo}</h1>
       </header>
 
       <ul className="lista">
@@ -25,7 +35,7 @@ export default function Experiencia() {
       </ul>
 
       <section>
-        <h2>Habilidades</h2>
+        <h2>{texto.experiencia.habilidades}</h2>
         <div className="grupos">
           {perfil.habilidades.map((grupo) => (
             <div key={grupo.titulo}>

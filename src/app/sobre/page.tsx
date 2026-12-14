@@ -1,13 +1,23 @@
-import { perfil, redes } from "@/content/perfil";
+import type { Metadata } from "next";
+import { perfis, redes } from "@/content/perfil";
+import { textos } from "@/i18n/dictionary";
+import { obterIdioma } from "@/i18n/server";
 
-export const metadata = { title: "Sobre" };
+export async function generateMetadata(): Promise<Metadata> {
+  const idioma = await obterIdioma();
+  return { title: textos[idioma].metadata.sobre };
+}
 
-export default function Sobre() {
+export default async function Sobre() {
+  const idioma = await obterIdioma();
+  const perfil = perfis[idioma];
+  const texto = textos[idioma];
+
   return (
     <main id="conteudo" className="wrap">
       <header className="cabecalho-pagina">
-        <p className="eyebrow">Sobre</p>
-        <h1>Quem eu sou</h1>
+        <p className="eyebrow">{texto.sobre.eyebrow}</p>
+        <h1>{texto.sobre.titulo}</h1>
       </header>
 
       {perfil.bio.map((paragrafo) => (
@@ -15,7 +25,7 @@ export default function Sobre() {
       ))}
 
       <section>
-        <h2>Formação</h2>
+        <h2>{texto.sobre.formacao}</h2>
         <ul className="lista">
           {perfil.formacao.map((item) => (
             <li key={item.curso}>
@@ -30,11 +40,9 @@ export default function Sobre() {
       </section>
 
       <section>
-        <h2>Contato</h2>
-        <p>
-          Para conversar sobre projetos e oportunidades, me encontre por aqui.
-        </p>
-        <ul className="redes" aria-label="Redes e contato">
+        <h2>{texto.sobre.contato}</h2>
+        <p>{texto.sobre.contatoTexto}</p>
+        <ul className="redes" aria-label={texto.redesContato}>
           <li>
             <a href={"mailto:" + perfil.email}>{perfil.email}</a>
           </li>

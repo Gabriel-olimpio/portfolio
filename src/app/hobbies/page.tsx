@@ -1,19 +1,26 @@
-import { perfil } from "@/content/perfil";
+import type { Metadata } from "next";
+import { perfis } from "@/content/perfil";
+import { textos } from "@/i18n/dictionary";
+import { obterIdioma } from "@/i18n/server";
 
-export const metadata = { title: "Hobbies" };
+export async function generateMetadata(): Promise<Metadata> {
+  const idioma = await obterIdioma();
+  return { title: textos[idioma].metadata.hobbies };
+}
 
-export default function Hobbies() {
+export default async function Hobbies() {
+  const idioma = await obterIdioma();
+  const perfil = perfis[idioma];
+  const texto = textos[idioma];
+
   return (
     <main id="conteudo" className="wrap">
       <header className="cabecalho-pagina">
-        <p className="eyebrow">Hobbies</p>
-        <h1>Fora do trabalho</h1>
+        <p className="eyebrow">{texto.hobbies.eyebrow}</p>
+        <h1>{texto.hobbies.titulo}</h1>
       </header>
 
-      <p>
-        Nem tudo gira em torno de código. Estas são as coisas que ocupam o resto
-        do meu tempo.
-      </p>
+      <p>{texto.hobbies.intro}</p>
 
       <ul className="lista">
         {perfil.hobbies.map((hobby) => (

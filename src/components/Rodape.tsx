@@ -1,6 +1,14 @@
-import { perfil, redes } from "@/content/perfil";
+import type { Perfil } from "@/content/perfil";
+import { redes } from "@/content/perfil";
+import type { Textos } from "@/i18n/dictionary";
 
-export function Rodape() {
+export function Rodape({
+  perfil,
+  textos,
+}: {
+  perfil: Perfil;
+  textos: Textos;
+}) {
   return (
     <footer className="wrap rodape">
       <p>
@@ -12,7 +20,7 @@ export function Rodape() {
             {rede.rotulo}
           </a>
         ))}
-        <a href={"mailto:" + perfil.email}>Email</a>
+        <a href={"mailto:" + perfil.email}>{textos.email}</a>
       </p>
     </footer>
   );

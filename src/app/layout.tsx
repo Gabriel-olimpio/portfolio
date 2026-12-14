@@ -2,28 +2,40 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
-import { perfil } from "@/content/perfil";
+import { perfis } from "@/content/perfil";
+import { textos } from "@/i18n/dictionary";
+import { obterIdioma } from "@/i18n/server";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: perfil.nome + " · Portfólio",
-    template: "%s · " + perfil.nome,
-  },
-  description:
-    "Portfólio de Gabriel André, estudante de Engenharia da Computação em São Luís. Projetos, experiência e estudos.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const idioma = await obterIdioma();
+  const perfil = perfis[idioma];
+  const texto = textos[idioma];
+  return {
+    title: {
+      default: perfil.nome + " · " + texto.metadata.portfolio,
+      template: "%s · " + perfil.nome,
+    },
+    description: texto.metadata.descricao,
+  };
+}
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const idioma = await obterIdioma();
+  const texto = textos[idioma];
   return (
-    <html lang="pt-BR">
+    <html lang={idioma}>
       <body>
         <a className="skip" href="#conteudo">
-          Pular para o conteúdo
+          {texto.pulo}
         </a>
-        <Cabecalho />
+        <Cabecalho locale={idioma} textos={texto} />
         {children}
-        <Rodape />
+        <Rodape perfil={perfis[idioma]} textos={texto} />
       </body>
     </html>
   );
